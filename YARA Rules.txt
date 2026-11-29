@@ -1,0 +1,104 @@
+rule MalDive_EICAR_Test
+{
+meta:
+description = "Detects the harmless EICAR antivirus test signature"
+severity = "High"
+category = "Test_Signature"
+author = "MalDive Pro"
+
+strings:
+    $eicar = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+
+condition:
+    $eicar
+}
+
+rule MalDive_Suspicious_PowerShell
+{
+meta:
+description = "Detects suspicious encoded PowerShell command indicators"
+severity = "Medium"
+category = "Suspicious_Command"
+author = "MalDive Pro"
+
+strings:
+    $ps1 = "powershell" nocase
+    $ps2 = "-EncodedCommand" nocase
+    $ps3 = "FromBase64String" nocase
+    $ps4 = "DownloadString" nocase
+
+condition:
+    $ps1 and 2 of ($ps2, $ps3, $ps4)
+}
+
+rule MalDive_Process_Injection
+{
+meta:
+description = "Detects combinations of process injection API indicators"
+severity = "High"
+category = "Process_Injection"
+author = "MalDive Pro"
+
+strings:
+    $api1 = "VirtualAllocEx" ascii
+    $api2 = "WriteProcessMemory" ascii
+    $api3 = "CreateRemoteThread" ascii
+    $api4 = "OpenProcess" ascii
+
+condition:
+    3 of them
+}
+
+rule MalDive_Registry_Persistence
+{
+meta:
+description = "Detects Windows registry persistence indicators"
+severity = "Medium"
+category = "Persistence"
+author = "MalDive Pro"
+
+strings:
+    $reg1 = "CurrentVersion\\Run" nocase
+    $reg2 = "CurrentVersion\\RunOnce" nocase
+    $reg3 = "Software\\Microsoft\\Windows\\CurrentVersion" nocase
+
+condition:
+    2 of them
+}
+
+rule MalDive_Ransomware_Indicators
+{
+meta:
+description = "Detects combinations of ransomware-related API and text indicators"
+severity = "High"
+category = "Ransomware"
+author = "MalDive Pro"
+
+strings:
+    $api1 = "CryptEncrypt" ascii
+    $api2 = "CryptAcquireContext" ascii
+    $api3 = "CryptGenKey" ascii
+    $txt1 = "YOUR FILES HAVE BEEN ENCRYPTED" nocase
+    $txt2 = "DECRYPT" nocase
+
+condition:
+    2 of ($api*) and 1 of ($txt*)
+}
+
+rule MalDive_Suspicious_Download_Functions
+{
+meta:
+description = "Detects suspicious combinations of download-related indicators"
+severity = "Medium"
+category = "Downloader"
+author = "MalDive Pro"
+
+strings:
+    $url1 = "URLDownloadToFile" ascii
+    $url2 = "InternetOpenUrl" ascii
+    $url3 = "WinHttpOpen" ascii
+    $url4 = "DownloadFile" ascii nocase
+
+condition:
+    2 of them
+}
