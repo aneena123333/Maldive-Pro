@@ -25,8 +25,8 @@ Everything is static analysis: **uploaded files are never executed, unpacked or 
 
 ## Installation (Windows)
 1. Clone the repository
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd MalDive-Pro-2
+-git clone YOUR_GITHUB_REPOSITORY_URL
+-cd MalDive-Pro-2
 2. Create a virtual environment
 ```bat
 python -m venv .venv
@@ -40,23 +40,23 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 5. Configure the VirusTotal API key
-Create a .env file in the project directory:
-VT_API_KEY=your_api_key_here
-Never upload your actual .env file or API key to GitHub.
+-Create a .env file in the project directory:
+-VT_API_KEY=your_api_key_here
+-Never upload your actual .env file or API key to GitHub.
 6. Run the application
 ```bat
 streamlit run app.py
 ```
 ## YARA Rules
-MalDive Pro uses custom YARA rules to identify suspicious patterns and indicators in analysed files.
-The rules are maintained separately in the project’s rules directory.
+-MalDive Pro uses custom YARA rules to identify suspicious patterns and indicators in analysed files.
+-The rules are maintained separately in the project’s rules directory.
 ## Limitations
-The project primarily performs static analysis.
-Static indicators and heuristic matches do not confirm that a file is malicious.
-YARA detection depends on the available rules.
-VirusTotal results depend on API availability and service limitations.
-Quarantine functionality is simulated and does not represent actual system-level isolation.
-The project does not perform full dynamic malware analysis or sandbox execution.
+-The project primarily performs static analysis.
+-Static indicators and heuristic matches do not confirm that a file is malicious.
+-YARA detection depends on the available rules.
+-VirusTotal results depend on API availability and service limitations.
+-Quarantine functionality is simulated and does not represent actual system-level isolation.
+-The project does not perform full dynamic malware analysis or sandbox execution.
 ## Project Purpose
 MalDive Pro 2.0 was developed as a practical cybersecurity project to explore static malware analysis, threat intelligence integration, rule-based detection and URL threat triage through an interactive dashboard.
 ## Author
