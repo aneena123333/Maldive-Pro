@@ -1,4 +1,4 @@
-# MalDive Pro 3.0
+# MalDive Pro
 
 A defensive, educational static malware-triage dashboard built with Python and Streamlit.
 Everything is static analysis: **uploaded files are never executed, unpacked or detonated.**
@@ -23,74 +23,41 @@ Everything is static analysis: **uploaded files are never executed, unpacked or 
 - Batch upload, local URL triage (does not visit the URL), SQLite history that stores full reports
 - JSON, PDF and CSV exports
 
-## Windows installation
-1. Install Python 3.10 or newer from https://www.python.org/downloads/ (tick **Add Python to PATH**).
-2. Extract this project ZIP and open the `MalDive-Pro-2` folder.
-3. Click the File Explorer address bar, type `cmd`, press Enter, then run:
-
+## Installation (Windows)
+1. Clone the repository
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd MalDive-Pro-2
+2. Create a virtual environment
 ```bat
-py -m venv venv
-venv\Scripts\activate
-py -m pip install --upgrade pip
+python -m venv .venv
+```
+3. Activate the environment
+```bat
+.venv\Scripts\activate
+```
+4. Install dependencies
+```bat
 pip install -r requirements.txt
+```
+5. Configure the VirusTotal API key
+Create a .env file in the project directory:
+VT_API_KEY=your_api_key_here
+Never upload your actual .env file or API key to GitHub.
+6. Run the application
+```bat
 streamlit run app.py
 ```
-
-The dashboard opens at `http://localhost:8501`.
-
-## Running the tests
-```bat
-python -m unittest discover -s tests -v
-```
-
-## YARA
-`yara-python` is in `requirements.txt` (Windows wheels are available on PyPI; no compiler needed). Every `.yar`/`.yara`
-file in `rules/` is applied to each analysed file. In your own rules, set metadata that MalDive understands:
-
-```yara
-rule My_Rule
-{
-    meta:
-        description = "What it detects"
-        severity = "high"          // info | low | medium | high | critical  -> 5 / 10 / 20 / 35 / 50 points
-        mitre = "T1059.001,T1105"  // shown in the ATT&CK table
-    strings:
-        $a = "evil" nocase ascii wide
-    condition:
-        $a
-}
-```
-The `filename` and `extension` external variables are available in conditions. Use the **YARA Lab** page to test a rule
-against a sample before saving it. First-time check that the bundled rules compile on your machine:
-
-```bat
-python -c "import yara,glob; [yara.compile(filepath=f, externals={'filename':'','extension':''}) for f in glob.glob('rules/*.yar')]; print('all rules compile')"
-```
-
-## Optional features
-- **VirusTotal:** set the `VT_API_KEY` environment variable or paste your key in the sidebar. Free keys are rate limited.
-- **Blocklist:** add `hash  label` lines to `data/known_bad_hashes.txt`.
-
-## Project layout
-```
-app.py                  Streamlit UI
-maldive/filetype.py     magic-byte detection, masquerading checks
-maldive/extract.py      entropy profile, ASCII/UTF-16 strings
-maldive/iocs.py         IOC extraction + defanging
-maldive/rules.py        built-in ATT&CK-mapped rules
-maldive/yara_engine.py  YARA engine, rule manager, lab
-maldive/pe_analysis.py  PE parsing and anomaly detection
-maldive/analyzer.py     orchestration and scoring
-maldive/intel.py        local blocklist, VirusTotal hash lookup
-maldive/urlcheck.py     URL heuristics
-maldive/storage.py      SQLite history
-maldive/reporting.py    JSON / CSV / PDF reports
-tests/                  unit tests
-```
-
-## Notes and limitations
-- Risk scores are heuristic and educational, not a malware verdict; legitimate admin tools can score high.
-- Content inside compressed or encrypted containers (including ZIP/Office internals) is not inspected.
-- Large files: string, IOC and rule scanning cover the first 16 MB; uploads are limited to 50 MB.
-- Use only files you own or are authorized to analyse, in an isolated lab environment. Never run an unknown sample.
-- This project is not a replacement for endpoint protection or a professional malware sandbox.
+## YARA Rules
+MalDive Pro uses custom YARA rules to identify suspicious patterns and indicators in analysed files.
+The rules are maintained separately in the project’s rules directory.
+## Limitations
+The project primarily performs static analysis.
+Static indicators and heuristic matches do not confirm that a file is malicious.
+YARA detection depends on the available rules.
+VirusTotal results depend on API availability and service limitations.
+Quarantine functionality is simulated and does not represent actual system-level isolation.
+The project does not perform full dynamic malware analysis or sandbox execution.
+## Project Purpose
+MalDive Pro 2.0 was developed as a practical cybersecurity project to explore static malware analysis, threat intelligence integration, rule-based detection and URL threat triage through an interactive dashboard.
+## Author
+Developed as a cybersecurity portfolio project
